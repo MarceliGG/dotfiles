@@ -4,12 +4,13 @@ configuration {
     modes: [combi];
     combi-modes: [drun,run];
 
-    display-drun: "app";
-    display-run: "cli";
-    display-window: "win";
-    display-combi: "exec";
+    display-drun: "";
+    display-run: "cli ";
+    display-combi: "";
 
-    combi-display-format: "<span foreground="gray" size="small">{mode}</span> {text}";
+    combi-display-format: "<span foreground="gray" size="small">{mode}</span>{text}";
+
+    terminal: "foot";
 }
 
 * {
@@ -17,7 +18,7 @@ configuration {
 }
 
 window {
-    location: north;
+    location: south;
 }
 
 prompt {
@@ -25,5 +26,5 @@ prompt {
 }
 
 element selected {
-    background-color: #157;
+    background-color: #4698C0;
 }

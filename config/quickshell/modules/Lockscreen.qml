@@ -35,7 +35,7 @@ Scope {
                     color: "#aaa"
                     font.pixelSize: 24
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: Qt.formatDateTime(sys_clock.date, "󰥔  hh:mm")
+                    text: Qt.formatDateTime(sys_clock.date, `${sys_clock.icon}  hh:mm`)
                 }
 
                 Text {
@@ -45,16 +45,20 @@ Scope {
                     color: UPower.displayDevice.state === UPowerDeviceState.Charging ? "#5f3" : "#aaa"
 
                     function getIcon(pct) {
-                        if (pct > 0.75)
-                            return "󱊣";
-                        if (pct > 0.50)
-                            return "󱊢";
-                        if (pct > 0.25)
-                            return "󱊡";
+                        if (pct > 0.83)
+                            return "󰁹";
+                        if (pct > 0.66)
+                            return "󰂁";
+                        if (pct > 0.5)
+                            return "󰁿";
+                        if (pct > 0.33)
+                            return "󰁽";
+                        if (pct > 0.16)
+                            return "󰁻";
                         return "󰂎";
                     }
 
-                    text: `${getIcon(UPower.displayDevice.percentage)} ${Math.round(UPower.displayDevice.percentage * 100)}${UPower.displayDevice.state === UPowerDeviceState.Charging ? "" : "%"}`
+                    text: `${getIcon(UPower.displayDevice.percentage)} ${Math.round(UPower.displayDevice.percentage * 100)}%`
                 }
             }
 

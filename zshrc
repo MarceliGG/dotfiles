@@ -2,10 +2,11 @@ setopt interactive_comments
 setopt globdots
 setopt autocd
 
-source "$HOME/.config/zsh/zsh-helix-mode/zsh-helix-mode.zsh"
+source "$HOME/.config/zsh-plugins/zsh-helix-mode/zsh-helix-mode.zsh"
 
+fpath=(~/.config/zsh-completions $fpath)
 autoload -U compinit; compinit
-source "$HOME/.config/zsh/fzf-tab/fzf-tab.zsh"
+source "$HOME/.config/zsh-plugins/fzf-tab/fzf-tab.zsh"
 
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -w $FZF_PREVIEW_COLUMNS --color=always --icons=auto -A $realpath'
 zstyle ':fzf-tab:*' fzf-flags --height=60%
@@ -27,7 +28,6 @@ setopt hist_find_no_dups
 
 # ALIASES
 alias lg="lazygit"
-alias .f="cd ~/dotfiles"
 alias py='python'
 alias gs="git status"
 alias t="trash"
@@ -35,6 +35,14 @@ alias ls="eza -A --icons=auto"
 alias cp="cp -i"
 alias mv="mv -i"
 alias e="$EDITOR"
+
+.f() {
+  case "$1" in
+    h|hypr) cd "$HOME/dotfiles/config/hypr" ;;
+    q|qs|quickshell) cd "$HOME/dotfiles/config/quickshell" ;;
+    *) cd "$HOME/dotfiles" ;;
+  esac
+}
 
 gd() {
   git diff --name-only --relative --diff-filter=d -z $@ | xargs -0 bat --diff
@@ -139,7 +147,7 @@ chpwd() {
 fi
 
 # Syntax highlighting
-source "$HOME/.config/zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh"
+source "$HOME/.config/zsh-plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh"
 zhm-add-update-region-highlight-hook
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[path]='fg=blue'

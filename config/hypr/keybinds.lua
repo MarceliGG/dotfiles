@@ -75,6 +75,7 @@ hl.bind("SUPER + SHIFT + 0", hl.dsp.window.move({ workspace = 10, follow = false
 -- Other
 hl.bind("SUPER + SHIFT + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("PRINT", hl.dsp.exec_cmd("flameshot gui"))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprpicker -a -u 150"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.global("quickshell:volDown"), { repeating = true })
 hl.bind("XF86AudioRaiseVolume", hl.dsp.global("quickshell:volUp"), { repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.global("quickshell:volMute"), { locked = true })

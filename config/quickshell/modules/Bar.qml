@@ -39,27 +39,57 @@ PanelWindow {
         spacing: 8
 
         SysTray {}
-        BarTextItem {
-            icon: Audio.getIcon()
-            text: `${Audio.volume}%`
+
+        Column {
+            Text {
+                height: 24
+                x: (bar.width - width) / 2
+                font.pixelSize: 18
+                color: "#ddd"
+                font.family: "JetBrainsMono Nerd Font"
+                text: Audio.getIcon()
+            }
+
+            Text {
+                x: (bar.width - width) / 2
+                color: "#ddd"
+                font.pixelSize: 14
+                text: `${Audio.volume}`
+            }
         }
-        BarTextItem {
+
+        Column {
             visible: UPower.displayDevice.isLaptopBattery
-            color: UPower.displayDevice.state === UPowerDeviceState.Charging ? "#5f3" : "#ddd"
 
             function getIcon(pct) {
-                if (pct > 0.75)
-                    return "󱊣";
-                if (pct > 0.50)
-                    return "󱊢";
-                if (pct > 0.25)
-                    return "󱊡";
+                if (pct > 0.83)
+                    return "󰁹";
+                if (pct > 0.66)
+                    return "󰂁";
+                if (pct > 0.5)
+                    return "󰁿";
+                if (pct > 0.33)
+                    return "󰁽";
+                if (pct > 0.16)
+                    return "󰁻";
                 return "󰂎";
             }
 
-            iconSize: 24
-            icon: getIcon(UPower.displayDevice.percentage)
-            text: `${Math.round(UPower.displayDevice.percentage * 100)}${UPower.displayDevice.state === UPowerDeviceState.Charging ? "" : "%"}`
+            Text {
+                height: 30
+                x: (bar.width - width) / 2
+                font.pixelSize: 24
+                color: UPower.displayDevice.state === UPowerDeviceState.Charging ? "#5f3" : "#ddd"
+                font.family: "JetBrainsMono Nerd Font"
+                text: parent.getIcon(UPower.displayDevice.percentage)
+            }
+
+            Text {
+                x: (bar.width - width) / 2
+                color: UPower.displayDevice.state === UPowerDeviceState.Charging ? "#5f3" : "#ddd"
+                font.pixelSize: 14
+                text: Math.round(UPower.displayDevice.percentage * 100)
+            }
         }
 
         BarTextItem {
@@ -136,7 +166,7 @@ PanelWindow {
             }
         }
         BarTextItem {
-            icon: "󰥔"
+            icon: sys_clock.icon
             text: Qt.formatDateTime(sys_clock.date, "hh:mm - ddd MMM d")
         }
 

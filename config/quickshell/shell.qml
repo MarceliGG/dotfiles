@@ -40,5 +40,6 @@ ShellRoot {
     SystemClock {
         id: sys_clock
         precision: SystemClock.Minutes
+        readonly property string icon: ["󱑊", "󱐿", "󱑀", "󱑁", "󱑂", "󱑃", "󱑄", "󱑅", "󱑆", "󱑇", "󱑈", "󱑉"][date.getHours() % 12]
     }
 }

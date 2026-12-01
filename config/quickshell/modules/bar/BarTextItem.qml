@@ -6,13 +6,12 @@ Column {
     property string text: "n/a"
     property string icon: ""
     property color color: "#ddd"
-    property int iconSize: 18
 
     Text {
         id: iconlabel
-        height: root.iconSize + 6
+        height: 24
         x: (root.width - width) / 2
-        font.pixelSize: root.iconSize
+        font.pixelSize: 18
         color: root.color
         font.family: "JetBrainsMono Nerd Font"
         text: root.icon

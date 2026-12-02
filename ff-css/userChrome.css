@@ -6,3 +6,19 @@
   margin-top: -2px !important;
   margin-bottom: -2px !important;
 }
+
+body {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+#navigator-toolbox {
+  background: transparent !important;
+}
+
+#TabsToolbar {
+  background: transparent !important;
+}
+
+#nav-bar {
+  background: transparent !important;
+}

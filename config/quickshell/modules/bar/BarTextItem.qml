@@ -24,9 +24,9 @@ Column {
         Text {
             id: label
             transformOrigin: Item.TopLeft
-            x: (root.width + height) / 2
-            y: 0
-            rotation: 90
+            x: (root.width - height) / 2
+            y: label.implicitWidth
+            rotation: -90
             color: root.color
             font.pixelSize: 14
             text: root.text

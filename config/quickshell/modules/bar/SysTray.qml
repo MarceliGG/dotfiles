@@ -20,7 +20,7 @@ ColumnLayout {
                 id: menuAnchor
                 anchor {
                     item: trayItem
-                    gravity: Edges.Left | Edges.Bottom
+                    edges: Edges.Right | Edges.Top
                 }
                 menu: trayItem.modelData.menu
             }

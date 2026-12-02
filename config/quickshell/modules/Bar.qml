@@ -13,7 +13,7 @@ PanelWindow {
     color: "black"
     anchors {
         top: true
-        right: true
+        left: true
         bottom: true
     }
 

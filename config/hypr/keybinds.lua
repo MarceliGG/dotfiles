@@ -45,7 +45,8 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Window controls
 hl.bind("SUPER + SHIFT + Q", hl.dsp.window.close())
-hl.bind("SUPER + F", hl.dsp.window.fullscreen())
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = 1 }))
+hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen())
 hl.bind("SUPER + T", hl.dsp.window.float())
 -- hl.bind("SUPER + M", hl.dsp.window.move({ workspace = "special:minimize", follow = false }))
 

@@ -89,6 +89,7 @@ fzf_hist() {
     CURSOR=${#LBUFFER}
   fi
   zle reset-prompt
+  zhm_insert_at_line_end
 }
 zle -N fzf_hist
 bindkey '^R' fzf_hist
@@ -101,6 +102,7 @@ fzf_file() {
     CURSOR=${#LBUFFER}
   fi
   zle reset-prompt
+  zhm_insert_at_line_end
 }
 zle -N fzf_file
 bindkey '^F' fzf_file

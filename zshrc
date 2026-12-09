@@ -83,7 +83,7 @@ bindkey '^G' fzf_cd
 
 fzf_hist() {
   local selected
-  selected=$(fc -l -n 1 | sed 's/[[:space:]]\+$//' | awk '!seen[$0]++' | fzf --reverse --prompt "History: " --height 60%)
+  selected=$(fc -l -n 1 | sed 's/[[:space:]]\+$//' | awk '!seen[$0]++' | fzf --reverse --prompt "History: " --height 60% --query "$BUFFER")
   if [[ -n $selected ]]; then
     BUFFER="$selected"
     CURSOR=${#LBUFFER}

@@ -42,4 +42,12 @@ ShellRoot {
         precision: SystemClock.Minutes
         readonly property string icon: ["󱑊", "󱐿", "󱑀", "󱑁", "󱑂", "󱑃", "󱑄", "󱑅", "󱑆", "󱑇", "󱑈", "󱑉"][date.getHours() % 12]
     }
+
+    Timer {
+        interval: 1000 * 60 * 10
+        repeat: true
+        running: true
+        triggeredOnStart: true
+        onTriggered: Quickshell.execDetached(["sh", "-c", 'f="$(find "$HOME/Pictures/Wallpapers" -type f \\( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \\) | shuf -n 1)"; [ -n "$f" ] && awww img "$f"'])
+    }
 }

@@ -73,10 +73,24 @@ hl.bind("SUPER + SHIFT + 8", hl.dsp.window.move({ workspace = 8, follow = false 
 hl.bind("SUPER + SHIFT + 9", hl.dsp.window.move({ workspace = 9, follow = false }))
 hl.bind("SUPER + SHIFT + 0", hl.dsp.window.move({ workspace = 10, follow = false }))
 
+-- Screen content
+hl.bind("PRINT", hl.dsp.exec_cmd("hyprscreenshot -n"))
+hl.bind("SHIFT + PRINT", function()
+  local win = hl.get_active_window()
+  if win ~= nil then
+    hl.exec_cmd(string.format("hyprscreenshot -n --action copy,save -r '%i,%i %ix%i'", win.at.x, win.at.y, win.size.x, win.size.y))
+  end
+end)
+hl.bind("SUPER + PRINT", function()
+  local m = hl.get_active_monitor()
+  if m ~= nil then
+    hl.exec_cmd("hyprscreenshot -n --action copy,save -m '" .. m.name .. "'")
+  end
+end)
+hl.bind("CTRL + PRINT", hl.dsp.exec_cmd("hyprpicker -a -u 150"))
+
 -- Other
 hl.bind("SUPER + SHIFT + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind("PRINT", hl.dsp.exec_cmd("flameshot gui"))
-hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprpicker -a -u 150"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.global("quickshell:volDown"), { repeating = true })
 hl.bind("XF86AudioRaiseVolume", hl.dsp.global("quickshell:volUp"), { repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.global("quickshell:volMute"), { locked = true })

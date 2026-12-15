@@ -66,7 +66,7 @@ Rectangle {
                     font.pixelSize: 18
                     font.bold: true
                     color: "#ddd"
-                    text: root.modelData?.summary || "No title"
+                    text: root.modelData?.summary || "Notification"
                 }
 
                 Text {
@@ -74,7 +74,7 @@ Rectangle {
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                     font.pixelSize: 14
                     color: "#ddd"
-                    text: root.modelData?.body || "No body"
+                    text: root.modelData?.body || "-"
                 }
             }
         }

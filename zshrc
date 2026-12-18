@@ -16,7 +16,7 @@ bindkey '^I' zhm_fzf_tab_complete
 
 # HISTORY
 HISTFILE=~/.zshhist
-HISTSIZE=5000
+HISTSIZE=2000
 SAVEHIST=$HISTSIZE
 HISTDUP=erase
 setopt appendhistory

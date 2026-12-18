@@ -6,12 +6,3 @@ hl.window_rule({
   },
   border_size = 0
 })
-
-
-hl.window_rule({
-  match = {
-    class = "flameshot"
-  },
-  no_anim = true,
-  float = true
-})

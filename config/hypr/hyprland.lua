@@ -41,7 +41,6 @@ hl.config({
   input = {
     kb_layout = "pl",
     kb_options = "caps:escape,altwin:swap_lalt_lwin",
-    numlock_by_default = true,
     accel_profile = "flat",
     follow_mouse = 1,
 

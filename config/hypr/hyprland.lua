@@ -1,7 +1,7 @@
 require("keybinds")
 require("animations")
 require("autostart")
-require("rules")
+require("minimize")
 require("layouts")
 
 hl.config({
@@ -97,3 +97,12 @@ hl.monitor({
 hl.gesture({ fingers = 3, direction = "vertical", action = "workspace" })
 hl.gesture({ fingers = 3, direction = "horizontal", scale = 2, action = "scroll_move" })
 hl.gesture({ fingers = 3, direction = "pinch", action = "cursor_zoom", mode = "live" })
+
+-- Smart border
+hl.window_rule({
+  match = {
+    float = false,
+    workspace = "w[tv1]"
+  },
+  border_size = 0
+})

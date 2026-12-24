@@ -78,7 +78,10 @@ hl.bind("PRINT", hl.dsp.exec_cmd("hyprscreenshot -n"))
 hl.bind("SHIFT + PRINT", function()
   local win = hl.get_active_window()
   if win ~= nil then
-    hl.exec_cmd(string.format("hyprscreenshot -n --action copy,save -r '%i,%i %ix%i'", win.at.x, win.at.y, win.size.x, win.size.y))
+    hl.exec_cmd(string.format(
+      "hyprscreenshot -n --action copy,save -r '%i,%i %ix%i'",
+      win.at.x, win.at.y,
+      win.size.x, win.size.y))
   end
 end)
 hl.bind("SUPER + PRINT", function()

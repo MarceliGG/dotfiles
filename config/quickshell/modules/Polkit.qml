@@ -9,11 +9,8 @@ import qs.services
 LazyLoader {
     active: PolkitAgent.isActive
 
-    property ShellScreen screen
-
     PanelWindow {
         id: root
-        screen: parent.screen
 
         anchors {
             top: true

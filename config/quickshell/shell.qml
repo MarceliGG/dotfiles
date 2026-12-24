@@ -17,7 +17,7 @@ ShellRoot {
     Lockscreen {}
 
     Variants {
-        model: Quickshell.screens.filter(s => s.model !== "").slice(0, 1)
+        model: Quickshell.screens.filter(s => s.model !== "")
         Scope {
             id: variantScope
             required property ShellScreen modelData
@@ -31,11 +31,10 @@ ShellRoot {
             Osd {
                 screen: variantScope.modelData
             }
-            Polkit {
-                screen: variantScope.modelData
-            }
         }
     }
+
+    Polkit {}
 
     SystemClock {
         id: sys_clock

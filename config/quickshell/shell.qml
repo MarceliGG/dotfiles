@@ -47,6 +47,6 @@ ShellRoot {
         repeat: true
         running: true
         triggeredOnStart: true
-        onTriggered: Quickshell.execDetached(["sh", "-c", 'f="$(find "$HOME/Pictures/Wallpapers" -type f \\( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \\) | shuf -n 1)"; [ -n "$f" ] && awww img "$f"'])
+        onTriggered: Quickshell.execDetached(["sh", "-c", 'f="$(find "$HOME/Pictures/Wallpapers" -type f \\( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \\) | shuf -n 1)"; [ -n "$f" ] && awww img -t random --transition-fps 60 "$f"'])
     }
 }
